@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the right endpoint the common correction vanishes. A radicand may be zero, including at the left endpoint, and the real square root is valid there.",
+      "clause": "parameters-and-radicands",
+      "conclusion": "The Lean expressions give exactly the two radicands under the first and second pairs of weights in the second displayed equation of the appendix.",
+      "definitions": "The absolute values of the sum and difference of the third and fourth parameters are added before division by four. The first radicand uses the plus sign and the second uses the minus sign inside the square.",
+      "dependencies": "This clause uses real arithmetic, absolute value and squares. Their use under the real square root requires only the stated closed interval.",
+      "hypotheses": "The measurement coordinate is in the closed unit interval when admissibility is tested. The square terms and the common correction are therefore nonnegative.",
+      "nonvacuity": "Setting all five parameters to zero makes both radicands zero and produces four positive Shannon weights throughout the closed interval.",
+      "quantifiers": "The outer universal binder governs all five real parameters. Each radicand is evaluated pointwise at the real measurement coordinate.",
+      "scope_and_credit": "Yurischev gives the five real parameters and these definitions immediately after the second numbered equation in the appendix on PDF page twenty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Opposite roots cancel within each pair. Across both pairs the second-parameter terms also cancel, so the weights sum to one even at the endpoints.",
+      "clause": "shannon-weights",
+      "conclusion": "The four Lean expressions reproduce the four arguments of the quaternary entropy in the order given in the second appendix equation.",
+      "definitions": "The first two numerators use the positive second-parameter term and the first root. The last two use the negative second-parameter term and the second root. Each pair places the plus root first.",
+      "dependencies": "The weight definitions depend on the two radicands and the real square root, and supply the four inputs to the entropy and to admissibility.",
+      "hypotheses": "All four fractions have denominator four. The closed interval ensures real radicands, and weight nonnegativity is imposed by the later admissibility clause.",
+      "nonvacuity": "The all-zero tuple yields one quarter for each weight at every measurement coordinate under consideration.",
+      "quantifiers": "Each of the four weights is a real function of the measurement coordinate for every fixed choice of the five real parameters.",
+      "scope_and_credit": "The four weights are Yurischev’s arguments of the post-measurement entropy in the second numbered equation of the appendix on PDF page twenty-one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-weight term is defined by its continuous value of zero, as reflected by the Mathlib negative-multiple-of-logarithm expression.",
+      "clause": "post-measurement-entropy",
+      "conclusion": "The resulting function is the post-measurement entropy in the second appendix equation. Both the sign of the sum and the order of the inputs agree with the source.",
+      "definitions": "Each summand is negative weight times the logarithm of that weight. Lean adds the four natural-log terms and divides their sum by the natural logarithm of two to express bits.",
+      "dependencies": "The computation uses Mathlib real negative-multiple-of-logarithm terms and the positive change-of-base divisor, the natural logarithm of two.",
+      "hypotheses": "The weights are nonnegative wherever the hypothesis applies and sum to one identically, which supplies the normalization of the source Shannon expression.",
+      "nonvacuity": "The admissible tuple with four equal weights gives the constant entropy of two bits and instantiates this definition.",
+      "quantifiers": "For every parameter tuple the definition applies the same four-term Shannon entropy to its four weights at each measurement coordinate.",
+      "scope_and_credit": "Yurischev identifies this function as entropy after measurement on PDF page twenty-one and labels the Figure Fifteen values in bits on PDF page twenty-two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The antecedent includes both endpoints and admits weight zero. The open interval enters at the separate step of counting local extrema.",
+      "clause": "global-admissibility",
+      "conclusion": "The antecedent captures exactly the source’s Shannon-argument nonnegativity condition. The four weights already have sum one by their definitions.",
+      "definitions": "The binary arguments in the first appendix equation are respectively the sums of the first pair and the second pair of quaternary weights.",
+      "dependencies": "The cancellation of the two opposite root terms in each pair proves the binary-argument identities using the displayed weights and real arithmetic.",
+      "hypotheses": "The four nonnegativity conditions imply both binary conditions by addition. Conversely, the original all-arguments condition includes each of the four weight inequalities.",
+      "nonvacuity": "All four weight inequalities hold everywhere for the all-zero parameter tuple because every weight is one quarter.",
+      "quantifiers": "For each universally quantified real parameter tuple the hypothesis requires all four weight inequalities at every point of the closed unit interval.",
+      "scope_and_credit": "The nonnegativity proviso is in Yurischev’s conjecture on PDF page twenty-two. The binary and quaternary formulas on page twenty-one establish the reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Endpoints are excluded from the candidate set. A flat neighborhood can satisfy both tests, which still contributes just one membership for the point.",
+      "clause": "interior-local-extremum",
+      "conclusion": "The disjunction is between a neighborhood-wide minimum test and a neighborhood-wide maximum test. Either test suffices for membership in the set of extrema.",
+      "definitions": "An interior point is a local minimum when its entropy is at most each nearby value and a local maximum when each nearby value is at most its entropy.",
+      "dependencies": "The predicate uses the entropy definition, the open interval in Mathlib, absolute distance, and the order on the real numbers.",
+      "hypotheses": "Both the candidate and the test points belong to the open unit interval. The strict distance bound determines the neighborhood, while the entropy comparisons are non-strict.",
+      "nonvacuity": "In the admissible constant example every interior point satisfies both neighborhood inequalities, so the extremum predicate itself has instances.",
+      "quantifiers": "A candidate real point must be interior. A positive radius is existentially quantified before the disjunction, and either inequality must hold for every interior test point within that radius.",
+      "scope_and_credit": "The conjecture says local extremum, minimum or maximum, and leaves strictness unspecified. This formalization makes the non-strict neighborhood convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty extremum set meets the bound. A point satisfying both tests is counted once. Endpoints do not contribute to the bound.",
+      "clause": "at-most-one-point",
+      "conclusion": "Equality of any two qualifying points states at most one interior extremum. The target is the affirmative conjecture and the source asks for a proof or refutation.",
+      "definitions": "An extremum is counted by point regardless of which of the two neighborhood comparisons makes it an extremum.",
+      "dependencies": "The bound depends on the global admissibility premise and the interior extremum predicate. The target imports only Mathlib.",
+      "hypotheses": "The premise for the parameter tuple is the closed-interval admissibility test. The hypotheses on the pair put both of its members in the open interval.",
+      "nonvacuity": "The all-zero tuple makes admissibility attainable. Its constant entropy also makes the bound substantive, since under this convention distinct interior points qualify.",
+      "quantifiers": "For every admissible real parameter tuple the assertion applies to every pair of real points for which the interior extremum predicate holds.",
+      "scope_and_credit": "This is Yurischev’s post-measurement clause on PDF page twenty-two. The preceding equation defines its function separately from the conditional entropy.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4652dfdda8ed4399ccf78e728075545f8848663d92ad593fef322f4b87cbde3f",
+  "repository": "lean4human/L4H-20261212-014741-8710-YurischevXStatePostMeasurementEntropyLocalExtremumCount",
+  "reviewer_operation": "site-review-TZoO2F8-cya4BTyzu8q3ideR-sO6kbqXN-rvfBvIsK8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchors cover the five real parameters and the radicands, all four Shannon weights, the four-term entropy in bits, the closed-interval nonnegativity proviso, the open-interval neighborhood definition and the pairwise equality conclusion. The second appendix equation on PDF page twenty-one defines the post-measurement function explicitly. The conjecture after Figure Fifteen applies its bound separately to each of the two functions, which fixes the scope of this independently stated clause. The paper leaves local-extremum strictness unspecified and the register discloses its non-strict reading. The introduction’s constant-function exception concerns the conditional-entropy bifurcation discussion. The post-measurement conjecture gives no such hypothesis.",
+  "source_digest": "81fcf407f119c089117675df2e5517584d42213af1da3eeb8e6b598c3f6c4cff",
+  "target_id": "proposition"
+}

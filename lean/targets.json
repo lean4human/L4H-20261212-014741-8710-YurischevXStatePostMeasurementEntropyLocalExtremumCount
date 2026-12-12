@@ -24,6 +24,30 @@
           "value": "这项猜想询问测量后熵的内部局部极值点个数是否具有统一上界。测量后熵出现在双量子比特 X 态的单向量子亏损表达式中。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero radicands and zero weights are allowed. The Shannon summand at weight zero is zero. Endpoint values enter admissibility, while the count concerns interior points.",
+        "correspondence": {
+          "conclusion": "For each admissible tuple, any two interior points that satisfy either full neighborhood extremum test are equal.",
+          "correspondence": "The Lean proposition implements the same real parameters, four weights, entropy in bits and closed-interval admissibility. Its neighborhood test explicitly uses non-strict inequalities for the unqualified local-extremum wording.",
+          "definitions": "The second appendix equation on PDF page twenty-one defines the four weights, with the radicands and the four-term Shannon function specified directly below it.",
+          "hypotheses": "All five parameters are real. For every point of the closed measurement interval the four weights are nonnegative, which also entails nonnegativity of the two binary arguments.",
+          "reviewer": "site-review-TZoO2F8-cya4BTyzu8q3ideR-sO6kbqXN-rvfBvIsK8",
+          "scope": "The registered proposition is the post-measurement entropy clause posed by Yurischev. The paper gives that function its own equation and its own numerical illustration.",
+          "source_statement": "The unnumbered conjecture after Figure Fifteen on PDF page twenty-two asks for proof or refutation of an interior local-extremum bound for two separately defined entropy functions."
+        },
+        "dependencies": "The frozen proposition uses Mathlib real arithmetic, real square roots, negative multiples of the real logarithm, and the two real intervals.",
+        "domains": "Admissibility is tested at every real point of the closed unit interval. Candidates and comparison points for local extrema are in the open unit interval.",
+        "evidence": {
+          "audit_sha256": "c6da25854d48d3de08ba413ca49085410462cced581466b6ca71a18997c8451b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4652dfdda8ed4399ccf78e728075545f8848663d92ad593fef322f4b87cbde3f"
+        },
+        "nonvacuity": "The all-zero tuple satisfies global admissibility because its four weights are each one quarter. The resulting constant entropy has multiple distinct interior extrema under the stated non-strict convention.",
+        "preparer": "site-publication-3a61243e88c2974ad5041c6f1cc57982b8ca298a",
+        "reviewer": "site-review-TZoO2F8-cya4BTyzu8q3ideR-sO6kbqXN-rvfBvIsK8",
+        "source_sha256": "81fcf407f119c089117675df2e5517584d42213af1da3eeb8e6b598c3f6c4cff",
+        "target_digest": "7091ddba50c498944f25b56b9b84d5a276b5ed433162311a7e58d3ff14f6a549"
+      },
       "source": {
         "authors": [
           "M. A. Yurischev"
@@ -34,7 +58,7 @@
         "revision": "3a61243e88c2974ad5041c6f1cc57982b8ca298a",
         "sha256": "81fcf407f119c089117675df2e5517584d42213af1da3eeb8e6b598c3f6c4cff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7091ddba50c498944f25b56b9b84d5a276b5ed433162311a7e58d3ff14f6a549"
     }
   }

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_1,\\ldots,p_5$ be arbitrary real numbers and let $x\\in[0,1]$. Define\n\n$$\n\\begin{aligned}\nw&=\\frac{|p_3+p_4|+|p_3-p_4|}{4},\\\\\nr_1(x)&=(p_1+p_5 x)^2+4w^2(1-x^2),\\\\\nr_2(x)&=(p_1-p_5 x)^2+4w^2(1-x^2).\n\\end{aligned}\n$$",
+      "id": "parameters-and-radicands",
+      "lean_fragment": "  ∀ p1 p2 p3 p4 p5 : ℝ,\n    let w := (|p3 + p4| + |p3 - p4|) / 4\n    let r1 := fun x : ℝ => (p1 + p5 * x) ^ 2 + 4 * w ^ 2 * (1 - x ^ 2)\n    let r2 := fun x : ℝ => (p1 - p5 * x) ^ 2 + 4 * w ^ 2 * (1 - x ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four Shannon weights are\n\n$$\n\\begin{aligned}\nq_1(x)&=\\frac{1+p_2 x+\\sqrt{r_1(x)}}{4},\\\\\nq_2(x)&=\\frac{1+p_2 x-\\sqrt{r_1(x)}}{4},\\\\\nq_3(x)&=\\frac{1-p_2 x+\\sqrt{r_2(x)}}{4},\\\\\nq_4(x)&=\\frac{1-p_2 x-\\sqrt{r_2(x)}}{4}.\n\\end{aligned}\n$$",
+      "id": "shannon-weights",
+      "lean_fragment": "    let q1 := fun x : ℝ => (1 + p2 * x + Real.sqrt (r1 x)) / 4\n    let q2 := fun x : ℝ => (1 + p2 * x - Real.sqrt (r1 x)) / 4\n    let q3 := fun x : ℝ => (1 - p2 * x + Real.sqrt (r2 x)) / 4\n    let q4 := fun x : ℝ => (1 - p2 * x - Real.sqrt (r2 x)) / 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The post-measurement entropy in bits is defined by\n\n$$\n\\begin{aligned}\nh_4(a_1,a_2,a_3,a_4)&=-\\sum_{i=1}^{4} a_i\\log_2 a_i,\\\\\nf_2(x)&=h_4(q_1(x),q_2(x),q_3(x),q_4(x)).\n\\end{aligned}\n$$\n\nHere $0\\log_2 0=0$.",
+      "id": "post-measurement-entropy",
+      "lean_fragment": "    let h4 := fun a b c d : ℝ =>\n      (Real.negMulLog a + Real.negMulLog b + Real.negMulLog c + Real.negMulLog d) / Real.log 2\n    let f2 := fun x : ℝ => h4 (q1 x) (q2 x) (q3 x) (q4 x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require $q_i(x)\\ge 0$ for every $x\\in[0,1]$ and each $i\\in\\{1,2,3,4\\}$. The four weights sum to one. The binary Shannon arguments in the appendix are $q_1(x)+q_2(x)$ and $q_3(x)+q_4(x)$, so these inequalities also ensure their nonnegativity.",
+      "id": "global-admissibility",
+      "lean_fragment": "    (∀ x ∈ Set.Icc (0 : ℝ) 1,\n      0 ≤ q1 x ∧ 0 ≤ q2 x ∧ 0 ≤ q3 x ∧ 0 ≤ q4 x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A point $x\\in(0,1)$ counts as a local extremum if some $\\varepsilon>0$ satisfies one of the following conditions. Either $f_2(x)\\le f_2(y)$ for every $y\\in(0,1)$ with $|y-x|<\\varepsilon$, or $f_2(y)\\le f_2(x)$ holds for every such $y$.",
+      "id": "interior-local-extremum",
+      "lean_fragment": "    let interior := Set.Ioo (0 : ℝ) 1\n    let isInteriorExtremum := fun x : ℝ =>\n      x ∈ interior ∧\n        ∃ ε : ℝ, 0 < ε ∧\n          ((∀ y ∈ interior, |y - x| < ε → f2 x ≤ f2 y) ∨\n           (∀ y ∈ interior, |y - x| < ε → f2 y ≤ f2 x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or refute the conjecture that every parameter tuple satisfying the assumptions gives a function $f_2$ with at most one local extremum in $(0,1)$, counting local minima and local maxima together.",
+      "id": "at-most-one-point",
+      "lean_fragment": "    ∀ x y : ℝ, isInteriorExtremum x → isInteriorExtremum y → x = y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a61243e88c2974ad5041c6f1cc57982b8ca298a",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes the original question about the post-measurement entropy for every choice of five real parameters whose Shannon weights remain nonnegative. It asks whether the combined set of interior local minima and maxima contains at most one point.",
+      "credit": "M. A. Yurischev posed the conjecture in the third arXiv version of his 2017 paper on conditional entropy and quantum discord for symmetric quantum states. The appendix defines the post-measurement entropy and illustrates it in Figure Fifteen.",
+      "motivation": "The entropy of a two-qubit X state after measurement enters the one-way quantum deficit. A uniform bound on its interior extrema would constrain the possible shape of the entropy as the measurement varies.",
+      "statement": "The post-measurement entropy in bits is defined by\n\n$$\n\\begin{aligned}\nh_4(a_1,a_2,a_3,a_4)&=-\\sum_{i=1}^{4} a_i\\log_2 a_i,\\\\\nf_2(x)&=h_4(q_1(x),q_2(x),q_3(x),q_4(x)).\n\\end{aligned}\n$$\n\nHere $0\\log_2 0=0$. Prove or refute the conjecture that every parameter tuple satisfying the assumptions gives a function $f_2$ with at most one local extremum in $(0,1)$, counting local minima and local maxima together.\n\nA point $x\\in(0,1)$ counts as a local extremum if some $\\varepsilon>0$ satisfies one of the following conditions. Either $f_2(x)\\le f_2(y)$ for every $y\\in(0,1)$ with $|y-x|<\\varepsilon$, or $f_2(y)\\le f_2(x)$ holds for every such $y$.",
+      "title": "Yurischev’s local-extremum conjecture for post-measurement entropy of two-qubit X states"
+    },
+    "zh": {
+      "contribution": "本命题把原论文的测量后熵分句写成形式化目标。五个实参数须使各 Shannon 权重在整个允许区间内非负，所问的是内部局部极小值点和局部极大值点合计是否至多一个。",
+      "credit": "猜想由 M. A. Yurischev 在其二〇一七年关于对称量子态的条件熵与量子失谐论文的 arXiv 第三版附录中提出。附录给出测量后熵的定义，并在图十五展示数值例子。",
+      "motivation": "双量子比特 X 态的测量后熵出现在单向量子亏损的表达式中。统一限制内部极值点的数量，可以约束该熵随测量设置变化时的曲线形状。",
+      "statement": "以比特为单位的测量后熵定义为\n\n$$\n\\begin{aligned}\nh_4(a_1,a_2,a_3,a_4)&=-\\sum_{i=1}^{4} a_i\\log_2 a_i,\\\\\nf_2(x)&=h_4(q_1(x),q_2(x),q_3(x),q_4(x)).\n\\end{aligned}\n$$\n\n约定 $0\\log_2 0=0$。证明或否证以下猜想。对每组满足假设的参数，函数 $f_2$ 在 $(0,1)$ 中至多有一个局部极值点，局部极小值点与局部极大值点合计。\n\n若存在 $\\varepsilon>0$，使得对所有满足 $|y-x|<\\varepsilon$ 的 $y\\in(0,1)$，均有 $f_2(x)\\le f_2(y)$，或者对所有这样的 $y$ 均有 $f_2(y)\\le f_2(x)$，则称 $x\\in(0,1)$ 为局部极值点。",
+      "title": "Yurischev 关于双量子比特 X 态测量后熵的局部极值猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-014741-8710-YurischevXStatePostMeasurementEntropyLocalExtremumCount",
+  "review_scope": {
+    "boundary_cases": "Zero radicands and zero weights are allowed. The Shannon summand at weight zero is zero. Endpoint values enter admissibility, while the count concerns interior points.",
+    "correspondence": {
+      "conclusion": "For each admissible tuple, any two interior points that satisfy either full neighborhood extremum test are equal.",
+      "correspondence": "The Lean proposition implements the same real parameters, four weights, entropy in bits and closed-interval admissibility. Its neighborhood test explicitly uses non-strict inequalities for the unqualified local-extremum wording.",
+      "definitions": "The second appendix equation on PDF page twenty-one defines the four weights, with the radicands and the four-term Shannon function specified directly below it.",
+      "hypotheses": "All five parameters are real. For every point of the closed measurement interval the four weights are nonnegative, which also entails nonnegativity of the two binary arguments.",
+      "reviewer": "site-review-TZoO2F8-cya4BTyzu8q3ideR-sO6kbqXN-rvfBvIsK8",
+      "scope": "The registered proposition is the post-measurement entropy clause posed by Yurischev. The paper gives that function its own equation and its own numerical illustration.",
+      "source_statement": "The unnumbered conjecture after Figure Fifteen on PDF page twenty-two asks for proof or refutation of an interior local-extremum bound for two separately defined entropy functions."
+    },
+    "dependencies": "The frozen proposition uses Mathlib real arithmetic, real square roots, negative multiples of the real logarithm, and the two real intervals.",
+    "domains": "Admissibility is tested at every real point of the closed unit interval. Candidates and comparison points for local extrema are in the open unit interval.",
+    "nonvacuity": "The all-zero tuple satisfies global admissibility because its four weights are each one quarter. The resulting constant entropy has multiple distinct interior extrema under the stated non-strict convention.",
+    "preparer": "site-publication-3a61243e88c2974ad5041c6f1cc57982b8ca298a",
+    "reviewer": "site-review-TZoO2F8-cya4BTyzu8q3ideR-sO6kbqXN-rvfBvIsK8",
+    "source_sha256": "81fcf407f119c089117675df2e5517584d42213af1da3eeb8e6b598c3f6c4cff",
+    "target_digest": "7091ddba50c498944f25b56b9b84d5a276b5ed433162311a7e58d3ff14f6a549"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "M. A. Yurischev"
+    ],
+    "locator": "PDF page 22, the unnumbered conjecture after Figure Fifteen in the appendix, specifically its post-measurement entropy clause. PDF page 21, the second displayed equation of the appendix and the definitions immediately below it.\nPDF 第 22 页附录图十五后的无编号猜想，其中关于测量后熵的分句。PDF 第 21 页附录的第二个公式及其后紧接的定义。",
+    "path": "README.md",
+    "prior_credit": "M. A. Yurischev posed the conjecture in the appendix and illustrated the post-measurement entropy with a numerical example.\nM. A. Yurischev 在附录中提出该猜想，并给出测量后熵的数值图示。",
+    "revision": "3a61243e88c2974ad5041c6f1cc57982b8ca298a",
+    "sha256": "81fcf407f119c089117675df2e5517584d42213af1da3eeb8e6b598c3f6c4cff"
+  },
+  "source_digest": "81fcf407f119c089117675df2e5517584d42213af1da3eeb8e6b598c3f6c4cff",
+  "sources": {
+    "README.md": {
+      "sha256": "81fcf407f119c089117675df2e5517584d42213af1da3eeb8e6b598c3f6c4cff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ p1 p2 p3 p4 p5 : ℝ,\n    let w := (|p3 + p4| + |p3 - p4|) / 4\n    let r1 := fun x : ℝ => (p1 + p5 * x) ^ 2 + 4 * w ^ 2 * (1 - x ^ 2)\n    let r2 := fun x : ℝ => (p1 - p5 * x) ^ 2 + 4 * w ^ 2 * (1 - x ^ 2)\n    let q1 := fun x : ℝ => (1 + p2 * x + Real.sqrt (r1 x)) / 4\n    let q2 := fun x : ℝ => (1 + p2 * x - Real.sqrt (r1 x)) / 4\n    let q3 := fun x : ℝ => (1 - p2 * x + Real.sqrt (r2 x)) / 4\n    let q4 := fun x : ℝ => (1 - p2 * x - Real.sqrt (r2 x)) / 4\n    let h4 := fun a b c d : ℝ =>\n      (Real.negMulLog a + Real.negMulLog b + Real.negMulLog c + Real.negMulLog d) / Real.log 2\n    let f2 := fun x : ℝ => h4 (q1 x) (q2 x) (q3 x) (q4 x)\n    let interior := Set.Ioo (0 : ℝ) 1\n    let isInteriorExtremum := fun x : ℝ =>\n      x ∈ interior ∧\n        ∃ ε : ℝ, 0 < ε ∧\n          ((∀ y ∈ interior, |y - x| < ε → f2 x ≤ f2 y) ∨\n           (∀ y ∈ interior, |y - x| < ε → f2 y ≤ f2 x))\n    (∀ x ∈ Set.Icc (0 : ℝ) 1,\n      0 ≤ q1 x ∧ 0 ≤ q2 x ∧ 0 ≤ q3 x ∧ 0 ≤ q4 x) →\n    ∀ x y : ℝ, isInteriorExtremum x → isInteriorExtremum y → x = y\n",
+    "state": "preparing",
+    "target_digest": "7091ddba50c498944f25b56b9b84d5a276b5ed433162311a7e58d3ff14f6a549"
+  },
+  "target_id": "proposition"
+}
