@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-014741-8710-YurischevXStatePostMeasurementEntropyLocalExtremumCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "The post-measurement entropy in bits is defined by\n\n$$\n\\begin{aligned}\nh_4(a_1,a_2,a_3,a_4)&=-\\sum_{i=1}^{4} a_i\\log_2 a_i,\\\\\nf_2(x)&=h_4(q_1(x),q_2(x),q_3(x),q_4(x)).\n\\end{aligned}\n$$\n\nHere $0\\log_2 0=0$. Prove or refute the conjecture that every parameter tuple satisfying the assumptions gives a function $f_2$ with at most one local extremum in $(0,1)$, counting local minima and local maxima together.\n\nA point $x\\in(0,1)$ counts as a local extremum if some $\\varepsilon>0$ satisfies one of the following conditions. Either $f_2(x)\\le f_2(y)$ for every $y\\in(0,1)$ with $|y-x|<\\varepsilon$, or $f_2(y)\\le f_2(x)$ holds for every such $y$.",
+          "title": "Yurischev’s local-extremum conjecture for post-measurement entropy of two-qubit X states",
+          "value": "The conjecture asks for a uniform bound on the number of interior local extrema of the post-measurement entropy. This entropy enters the expression for the one-way quantum deficit of two-qubit X states."
+        },
+        "zh": {
+          "statement": "以比特为单位的测量后熵定义为\n\n$$\n\\begin{aligned}\nh_4(a_1,a_2,a_3,a_4)&=-\\sum_{i=1}^{4} a_i\\log_2 a_i,\\\\\nf_2(x)&=h_4(q_1(x),q_2(x),q_3(x),q_4(x)).\n\\end{aligned}\n$$\n\n约定 $0\\log_2 0=0$。证明或否证以下猜想。对每组满足假设的参数，函数 $f_2$ 在 $(0,1)$ 中至多有一个局部极值点，局部极小值点与局部极大值点合计。\n\n若存在 $\\varepsilon>0$，使得对所有满足 $|y-x|<\\varepsilon$ 的 $y\\in(0,1)$，均有 $f_2(x)\\le f_2(y)$，或者对所有这样的 $y$ 均有 $f_2(y)\\le f_2(x)$，则称 $x\\in(0,1)$ 为局部极值点。",
+          "title": "Yurischev 关于双量子比特 X 态测量后熵的局部极值猜想",
+          "value": "这项猜想询问测量后熵的内部局部极值点个数是否具有统一上界。测量后熵出现在双量子比特 X 态的单向量子亏损表达式中。"
+        }
+      },
+      "source": {
+        "authors": [
+          "M. A. Yurischev"
+        ],
+        "locator": "PDF page 22, the unnumbered conjecture after Figure Fifteen in the appendix, specifically its post-measurement entropy clause. PDF page 21, the second displayed equation of the appendix and the definitions immediately below it.\nPDF 第 22 页附录图十五后的无编号猜想，其中关于测量后熵的分句。PDF 第 21 页附录的第二个公式及其后紧接的定义。",
+        "path": "README.md",
+        "prior_credit": "M. A. Yurischev posed the conjecture in the appendix and illustrated the post-measurement entropy with a numerical example.\nM. A. Yurischev 在附录中提出该猜想，并给出测量后熵的数值图示。",
+        "revision": "3a61243e88c2974ad5041c6f1cc57982b8ca298a",
+        "sha256": "81fcf407f119c089117675df2e5517584d42213af1da3eeb8e6b598c3f6c4cff"
+      },
+      "state": "preparing",
+      "target_digest": "7091ddba50c498944f25b56b9b84d5a276b5ed433162311a7e58d3ff14f6a549"
+    }
+  }
 }
